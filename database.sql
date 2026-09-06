@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS `fornecedores` (
     `email` VARCHAR(255) NULL,
     `telefone` VARCHAR(14) NULL,
     `endereco` VARCHAR(512) NULL,
-    PRIMARY KEY (`id`)
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_fornecedores_cnpj` (`cnpj`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------
