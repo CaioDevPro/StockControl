@@ -2,24 +2,41 @@
 /**
  * StockControl - Instalador do banco de dados
  *
- * Coloque este arquivo na pasta public/ do projeto e acesse pelo Apache:
- * http://localhost/StockControl/public/instalar.php
+ * Acesse pelo navegador: http://localhost/StockControl/public/instalar.php
  *
  * Requisitos:
- * - Apache ligado no XAMPP
- * - MySQL ligado no XAMPP
+ * - Apache e MySQL ligados no XAMPP
  * - usuário root sem senha (configuração padrão do XAMPP)
+ *
+ * SEGURANÇA: apague este arquivo assim que a instalação terminar.
  */
 
 declare(strict_types=1);
 
-$host = 'localhost';
-$usuario = 'root';
-$senha = '';
+// ---------------------------------------------------------------
+// Trava: o instalador só roda a partir da própria máquina.
+// Evita que alguém na rede execute o instalador se o arquivo for
+// esquecido no servidor.
+// ---------------------------------------------------------------
+$ipCliente   = $_SERVER['REMOTE_ADDR'] ?? '';
+$ipsPermitidos = ['127.0.0.1', '::1', 'localhost'];
+
+if (!in_array($ipCliente, $ipsPermitidos, true)) {
+    http_response_code(403);
+    exit('403 - O instalador só pode ser executado localmente.');
+}
+
+$host      = 'localhost';
+$usuario   = 'root';
+$senha     = '';
 $nomeBanco = 'stockcontrol';
 
+// Senha inicial do administrador. Troque aqui se quiser outra.
+$senhaAdmin = 'Adm1n%26';
+
 $mensagens = [];
-$erro = null;
+$erro      = null;
+$colunas   = [];
 
 try {
     // 1. Conecta ao MySQL sem selecionar um banco específico.
@@ -28,7 +45,7 @@ try {
         $usuario,
         $senha,
         [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]
     );
@@ -39,13 +56,12 @@ try {
          CHARACTER SET utf8mb4
          COLLATE utf8mb4_unicode_ci"
     );
-
     $mensagens[] = "Banco '{$nomeBanco}' verificado/criado com sucesso.";
 
     // 3. Seleciona o banco.
     $pdo->exec("USE `{$nomeBanco}`");
 
-    // 4. Cria a tabela categorias (precisa existir antes de produtos, por causa da FK).
+    // 4. categorias (precisa existir antes de produtos, por causa da FK).
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `categorias` (
             `id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -55,7 +71,7 @@ try {
     ");
     $mensagens[] = "Tabela 'categorias' verificada/criada com sucesso.";
 
-    // 5. Cria a tabela fornecedores (também precisa existir antes de produtos).
+    // 5. fornecedores.
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `fornecedores` (
             `id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -70,7 +86,7 @@ try {
     ");
     $mensagens[] = "Tabela 'fornecedores' verificada/criada com sucesso.";
 
-    // 6. Cria a tabela produtos, já com as FKs pra categorias e fornecedores.
+    // 6. produtos, já com as FKs.
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `produtos` (
             `id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -91,7 +107,7 @@ try {
     ");
     $mensagens[] = "Tabela 'produtos' verificada/criada com sucesso.";
 
-    // 7. Cria a tabela usuarios.
+    // 7. usuarios.
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `usuarios` (
             `id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -108,11 +124,34 @@ try {
     ");
     $mensagens[] = "Tabela 'usuarios' verificada/criada com sucesso.";
 
-    // 8. Insere o usuário administrador padrão, apenas se ainda não existir.
-    $existeAdmin = $pdo->query("SELECT COUNT(*) AS total FROM usuarios WHERE email = 'admin@administrativo.com'")->fetch();
+    // 8. movimentacoes.
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS `movimentacoes` (
+            `id` BIGINT NOT NULL AUTO_INCREMENT,
+            `id_produto` BIGINT NOT NULL,
+            `id_usuario` BIGINT NOT NULL,
+            `tipo` ENUM('entrada','saida') NOT NULL,
+            `qtd` INT NOT NULL,
+            `data_hora` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (`id`),
+            INDEX `idx_movimentacoes_produto` (`id_produto`),
+            INDEX `idx_movimentacoes_usuario` (`id_usuario`),
+            INDEX `idx_movimentacoes_data` (`data_hora`),
+            CONSTRAINT `fk_movimentacoes_produto` FOREIGN KEY (`id_produto`) REFERENCES `produtos`(`id`),
+            CONSTRAINT `fk_movimentacoes_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios`(`id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    ");
+    $mensagens[] = "Tabela 'movimentacoes' verificada/criada com sucesso.";
 
-    if ((int)$existeAdmin['total'] === 0) {
-        $senhaHash = password_hash('Adm1n%26', PASSWORD_DEFAULT);
+    // 9. Administrador padrão, apenas se ainda não existir.
+    $existeAdmin = $pdo
+        ->query("SELECT COUNT(*) AS total FROM usuarios WHERE email = 'admin@administrativo.com'")
+        ->fetch();
+
+    if ((int) $existeAdmin['total'] === 0) {
+        // password_hash com PASSWORD_DEFAULT gera bcrypt, o mesmo algoritmo
+        // usado no database.sql. Os dois caminhos de instalação são equivalentes.
+        $senhaHash = password_hash($senhaAdmin, PASSWORD_DEFAULT);
 
         $stmt = $pdo->prepare("
             INSERT INTO usuarios (nome, cpf, email, senha, perfil)
@@ -120,13 +159,13 @@ try {
         ");
         $stmt->execute([':senha' => $senhaHash]);
 
-        $mensagens[] = "Usuário administrador padrão criado com sucesso.";
+        $mensagens[] = 'Usuário administrador padrão criado com sucesso.';
     } else {
-        $mensagens[] = "Usuário administrador padrão já existia — nenhuma alteração feita.";
+        $mensagens[] = 'Usuário administrador padrão já existia — nenhuma alteração feita.';
     }
 
-    // 9. Mostra a estrutura encontrada em produtos, só como conferência visual.
-    $colunas = $pdo->query("DESCRIBE `produtos`")->fetchAll();
+    // 10. Conferência visual da estrutura de produtos.
+    $colunas = $pdo->query('DESCRIBE `produtos`')->fetchAll();
 
 } catch (PDOException $e) {
     $erro = $e->getMessage();
@@ -139,44 +178,14 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instalação - StockControl</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-            line-height: 1.5;
-        }
-        .ok {
-            padding: 12px;
-            margin: 8px 0;
-            background: #e8f7e8;
-            border: 1px solid #8ac78a;
-            border-radius: 5px;
-        }
-        .erro {
-            padding: 12px;
-            margin: 8px 0;
-            background: #fde8e8;
-            border: 1px solid #d88;
-            border-radius: 5px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background: #f2f2f2;
-        }
-        code {
-            background: #f1f1f1;
-            padding: 2px 5px;
-        }
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 20px; line-height: 1.5; }
+        .ok { padding: 12px; margin: 8px 0; background: #e8f7e8; border: 1px solid #8ac78a; border-radius: 5px; }
+        .erro { padding: 12px; margin: 8px 0; background: #fde8e8; border: 1px solid #d88; border-radius: 5px; }
+        .aviso { padding: 12px; margin: 16px 0; background: #fff8e1; border: 1px solid #e0c060; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+        code { background: #f1f1f1; padding: 2px 5px; }
     </style>
 </head>
 <body>
@@ -187,7 +196,7 @@ try {
 
     <div class="erro">
         <strong>Erro ao instalar:</strong><br>
-        <?= htmlspecialchars($erro) ?>
+        <?= htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') ?>
     </div>
 
     <h2>Verifique</h2>
@@ -201,7 +210,7 @@ try {
 <?php else: ?>
 
     <?php foreach ($mensagens as $mensagem): ?>
-        <div class="ok"><?= htmlspecialchars($mensagem) ?></div>
+        <div class="ok"><?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?></div>
     <?php endforeach; ?>
 
     <h2>Estrutura da tabela produtos</h2>
@@ -209,39 +218,33 @@ try {
     <table>
         <thead>
             <tr>
-                <th>Coluna</th>
-                <th>Tipo</th>
-                <th>Nulo?</th>
-                <th>Chave</th>
-                <th>Padrão</th>
-                <th>Extra</th>
+                <th>Coluna</th><th>Tipo</th><th>Nulo?</th><th>Chave</th><th>Padrão</th><th>Extra</th>
             </tr>
         </thead>
         <tbody>
             <?php foreach ($colunas as $coluna): ?>
                 <tr>
-                    <td><?= htmlspecialchars($coluna['Field']) ?></td>
-                    <td><?= htmlspecialchars($coluna['Type']) ?></td>
-                    <td><?= htmlspecialchars($coluna['Null']) ?></td>
-                    <td><?= htmlspecialchars($coluna['Key']) ?></td>
-                    <td><?= htmlspecialchars((string)($coluna['Default'] ?? 'NULL')) ?></td>
-                    <td><?= htmlspecialchars($coluna['Extra']) ?></td>
+                    <td><?= htmlspecialchars($coluna['Field'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($coluna['Type'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($coluna['Null'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($coluna['Key'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($coluna['Default'] ?? 'NULL'), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($coluna['Extra'], ENT_QUOTES, 'UTF-8') ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
 
-    <p>
-        <strong>Instalação concluída.</strong>
-        Agora você pode acessar a aplicação do StockControl.
-        Use <code>admin@administrativo.com</code> / <code>Adm1n%26</code> para entrar como administrador.
-    </p>
+    <p><strong>Instalação concluída.</strong> As credenciais do administrador estão no
+       <code>README.md</code> do projeto — elas não são exibidas aqui de propósito.</p>
 
-    <p>
-        <strong>Importante:</strong> depois de confirmar que tudo funcionou,
-        apague ou renomeie este arquivo <code>instalar.php</code> para impedir
-        que qualquer pessoa execute o instalador novamente.
-    </p>
+    <div class="aviso">
+        <strong>Próximos passos obrigatórios:</strong>
+        <ol>
+            <li>Entre no sistema e <strong>troque a senha do administrador</strong>.</li>
+            <li><strong>Apague este arquivo</strong> (<code>public/instalar.php</code>).</li>
+        </ol>
+    </div>
 
 <?php endif; ?>
 

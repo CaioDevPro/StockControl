@@ -5,10 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Categorias - Stock Control</title>
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/base.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/app.css">
 </head>
 <body>
-    <h1>Categorias cadastradas</h1>
-    <p><a href="<?= BASE_URL ?>/?rota=painel">Voltar ao painel</a> | <a href="<?= BASE_URL ?>/?rota=logout">Sair</a></p>
+    <?php include __DIR__ . '/../partials/nav.php'; ?>
+
+    <div class="painel-header">
+        <div>
+            <h1>Categorias cadastradas</h1>
+            <p class="pagina-subtitulo"><?= count($categorias) ?> categoria(s) cadastrada(s)</p>
+        </div>
+        <div class="painel-acoes-rapidas">
+            <a class="botao-acao" href="<?= BASE_URL ?>/?rota=categorias/novo">+ Nova categoria</a>
+        </div>
+    </div>
 
     <?php
     $mensagens = [
@@ -16,21 +26,20 @@
         'atualizado'     => 'Categoria atualizada com sucesso!',
         'excluido'       => 'Categoria excluída com sucesso!',
         'nao_encontrado' => 'Categoria não encontrada.',
+        'em_uso'         => 'Esta categoria não pode ser excluída porque há produtos vinculados a ela.',
     ];
     $msg = $_GET['msg'] ?? null;
     ?>
 
     <?php if ($msg && isset($mensagens[$msg])): ?>
-        <?php $cor = ($msg === 'nao_encontrado') ? 'red' : 'green'; ?>
-        <p style="color: <?= $cor ?>;"><?= htmlspecialchars($mensagens[$msg]) ?></p>
+        <?php $tipoAlerta = in_array($msg, ['nao_encontrado', 'em_uso'], true) ? 'alerta-erro' : 'alerta-sucesso'; ?>
+        <div class="alerta <?= $tipoAlerta ?>"><?= htmlspecialchars($mensagens[$msg], ENT_QUOTES, 'UTF-8') ?></div>
     <?php endif; ?>
 
-    <p><a href="<?= BASE_URL ?>/?rota=categorias/novo">+ Nova categoria</a></p>
-
     <?php if (empty($categorias)): ?>
-        <p>Nenhuma categoria cadastrada ainda.</p>
+        <p class="painel-vazio">Nenhuma categoria cadastrada ainda.</p>
     <?php else: ?>
-        <table border="1" cellpadding="8">
+        <table>
             <tr>
                 <th>ID</th>
                 <th>Nome</th>
@@ -38,13 +47,21 @@
             </tr>
             <?php foreach ($categorias as $categoria): ?>
                 <tr>
-                    <td><?= htmlspecialchars($categoria['id']) ?></td>
-                    <td><?= htmlspecialchars($categoria['nome']) ?></td>
+                    <td><?= (int) $categoria['id'] ?></td>
+                    <td><?= htmlspecialchars($categoria['nome'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td>
-                        <a href="<?= BASE_URL ?>/?rota=categorias/editar&id=<?= $categoria['id'] ?>">Editar</a>
-                        |
-                        <a href="<?= BASE_URL ?>/?rota=categorias/deletar&id=<?= $categoria['id'] ?>"
-                           onclick="return confirm('Tem certeza que deseja excluir esta categoria?');">Excluir</a>
+                        <span class="acoes-tabela">
+                            <a class="acao-editar" href="<?= BASE_URL ?>/?rota=categorias/editar&id=<?= (int) $categoria['id'] ?>">Editar</a>
+
+                            <?php if (ehAdmin()): ?>
+                                <form class="form-inline" action="<?= BASE_URL ?>/?rota=categorias/deletar" method="post"
+                                      onsubmit="return confirm('Tem certeza que deseja excluir esta categoria?');">
+                                    <?= csrfInput() ?>
+                                    <input type="hidden" name="id" value="<?= (int) $categoria['id'] ?>">
+                                    <button type="submit" class="acao-excluir">Excluir</button>
+                                </form>
+                            <?php endif; ?>
+                        </span>
                     </td>
                 </tr>
             <?php endforeach; ?>

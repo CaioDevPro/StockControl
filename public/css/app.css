@@ -1,0 +1,534 @@
+:root {
+    --color-bg: #f4f5f7;
+    --color-surface: #ffffff;
+    --color-primary: #000000;
+    --color-accent: #1a1a1a;
+    --color-success: #2e7d32;
+    --color-success-bg: #e8f5e9;
+    --color-danger: #c62828;
+    --color-danger-bg: #fdecea;
+    --color-border: #e0e0e0;
+    --color-text: #222;
+    --color-text-muted: #666;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+.topbar {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+}
+.topbar .brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #fff;
+}
+.topbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+}
+.topbar nav a {
+    color: #d9d9d9;
+    margin-left: 0;
+    font-size: 0.95rem;
+}
+.topbar nav a:hover {
+    color: #fff;
+}
+.topbar .sair {
+    color: #ff8a8a;
+}
+
+body > *:not(.topbar) {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+body > h1 {
+    margin-top: 24px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+table th, table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+table th {
+    background: #eef0f5;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+table tr:hover td {
+    background: #fafbfe;
+}
+
+form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 420px;
+    margin-top: 8px;
+}
+form label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+form input, form select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+}
+
+button, input[type="submit"] {
+    display: inline-block;
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+button:hover {
+    opacity: 0.9;
+}
+
+/* ===================== Painel / Dashboard ===================== */
+
+.painel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+}
+.painel-boas-vindas {
+    margin-top: 6px;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.badge-perfil {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.badge-perfil-admin {
+    background: #1a1a1a;
+    color: #fff;
+}
+.badge-perfil-user {
+    background: var(--color-border);
+    color: var(--color-text);
+}
+
+.painel-acoes-rapidas {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.botao-acao {
+    display: inline-block;
+    background: var(--color-accent);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.botao-acao:hover {
+    opacity: 0.85;
+    text-decoration: none;
+}
+.botao-acao-secundario {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.stat-card:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+.stat-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #1a1a1a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.stat-icon-alerta {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+.stat-card-alerta {
+    border-color: #f3c6c6;
+}
+.stat-number {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.stat-label {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.painel-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+    align-items: start;
+}
+@media (max-width: 820px) {
+    .painel-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.painel-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+}
+.painel-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.painel-card-header h2 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+.painel-card-header a {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+.painel-vazio {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.lista-estoque-baixo,
+.lista-movimentacoes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.lista-estoque-baixo li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+.lista-estoque-baixo li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.lista-movimentacoes li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.92rem;
+}
+.lista-movimentacoes li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.mov-produto {
+    flex: 1;
+    min-width: 120px;
+}
+.mov-qtd {
+    font-weight: 700;
+}
+.mov-usuario {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.badge-baixo {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+.badge-entrada {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+.badge-saida {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.painel-links-admin {
+    margin-top: 20px;
+}
+
+/* ===================== Padrão comum às páginas internas ===================== */
+
+.pagina-subtitulo {
+    margin-top: 6px;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+}
+
+.alerta {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    border: 1px solid transparent;
+}
+.alerta-sucesso {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    border-color: #cfe8d0;
+}
+.alerta-erro {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border-color: #f3c6c6;
+}
+
+table {
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+tr.linha-alerta td {
+    background: var(--color-danger-bg);
+}
+
+.acoes-tabela {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.acoes-tabela a {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.acao-editar,
+.acao-perfil {
+    background: #eef0f2;
+    color: var(--color-text);
+}
+.acao-editar:hover,
+.acao-perfil:hover {
+    background: #e2e5e9;
+    text-decoration: none;
+}
+.acao-excluir {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+.acao-excluir:hover {
+    background: #fbdcdc;
+    text-decoration: none;
+}
+
+form {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.form-radios {
+    display: flex;
+    gap: 22px;
+    margin-top: 6px;
+}
+.form-radios label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.form-footer {
+    margin-top: 16px;
+}
+
+.pagina-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+.pagina-auth-card {
+    width: 100%;
+    max-width: 420px;
+}
+.pagina-auth-card h1 {
+    text-align: center;
+}
+.pagina-auth-card form {
+    margin: 20px auto 0;
+}
+.pagina-auth-card .form-footer {
+    text-align: center;
+}
+
+/* ============================================================
+   Ajustes para as ações que viraram formulários POST (correção CSRF)
+   ============================================================ */
+
+/* Formulário usado só como "embrulho" de um botão de ação:
+   não deve herdar o card branco, a borda nem o padding do form padrão. */
+.form-inline {
+    display: inline;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    box-shadow: none;
+}
+
+/* Botões dentro das tabelas ficam iguais aos antigos links de ação */
+.acoes-tabela button {
+    display: inline-block;
+    padding: 4px 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+.acoes-tabela .acao-editar,
+.acoes-tabela .acao-perfil {
+    background: #eef0f2;
+    color: var(--color-text);
+}
+.acoes-tabela .acao-editar:hover,
+.acoes-tabela .acao-perfil:hover {
+    background: #e2e5e9;
+}
+.acoes-tabela .acao-excluir {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+.acoes-tabela .acao-excluir:hover {
+    background: #fbdcdc;
+}
+
+/* Botão "Sair" da barra superior, agora dentro de um <form method="post"> */
+.topbar nav .form-inline {
+    display: inline-flex;
+    align-items: center;
+}
+.topbar nav button.sair {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #ff8a8a;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+.topbar nav button.sair:hover {
+    color: #ffb3b3;
+    text-decoration: underline;
+}

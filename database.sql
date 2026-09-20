@@ -75,14 +75,41 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------
+-- Tabela: movimentacoes
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `movimentacoes` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT,
+    `id_produto` BIGINT NOT NULL,
+    `id_usuario` BIGINT NOT NULL,
+    `tipo` ENUM('entrada','saida') NOT NULL,
+    `qtd` INT NOT NULL,
+    `data_hora` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    INDEX `idx_movimentacoes_produto` (`id_produto`),
+    INDEX `idx_movimentacoes_usuario` (`id_usuario`),
+    INDEX `idx_movimentacoes_data` (`data_hora`),
+    CONSTRAINT `fk_movimentacoes_produto` FOREIGN KEY (`id_produto`) REFERENCES `produtos`(`id`),
+    CONSTRAINT `fk_movimentacoes_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios`(`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
 -- Usuário administrador padrão
 -- Email: admin@administrativo.com
 -- Senha: Adm1n%26
+--
+-- CORREÇÃO 1: o hash agora é bcrypt ($2y$), que é o algoritmo que o PHP usa
+-- em PASSWORD_DEFAULT e que funciona em qualquer instalação. O hash argon2id
+-- anterior falhava em PHP compilado sem suporte a Argon2 (caso comum no XAMPP
+-- para Windows), impedindo o login do administrador.
+--
+-- CORREÇÃO 2: adicionado FROM DUAL. MySQL/MariaDB não aceitam um SELECT com
+-- WHERE sem uma origem de dados, e o script inteiro parava com erro de sintaxe.
 -- ------------------------------------------------------------
 INSERT INTO `usuarios` (`nome`, `cpf`, `email`, `senha`, `perfil`)
 SELECT 'Admin', '10000000000', 'admin@administrativo.com',
-       '$argon2id$v=19$m=65536,t=4,p=1$UUFTTmkvNEJtT0IwYmI2MA$1DPAnzrVtQiKinv8zm4GYEKRB9MiRHV0XOHT2s+8uoo',
+       '$2y$10$jKdUVlP5jqYX4pSmKQUxOORsNhB0CwUQm3AG.Da.xFxml41c/d0NG',
        'admin'
+FROM DUAL
 WHERE NOT EXISTS (
     SELECT 1 FROM `usuarios` WHERE `email` = 'admin@administrativo.com'
 );

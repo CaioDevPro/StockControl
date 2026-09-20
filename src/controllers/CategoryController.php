@@ -1,32 +1,35 @@
 <?php
-class CategoryController {
-
+class CategoryController
+{
     private CategoryModel $model;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->model = new CategoryModel();
     }
 
     // Lista as categorias (Read)
-    public function listar() {
+    public function listar()
+    {
         exigirLogin();
         $categorias = $this->model->listarTodos();
         include __DIR__ . '/../views/categorias/listar.php';
     }
 
     // Mostra o formulário de cadastro
-    public function novo() {
+    public function novo()
+    {
         exigirLogin();
         include __DIR__ . '/../views/categorias/novo.php';
     }
 
     // Processa o formulário (Create)
-    public function criar() {
+    public function criar()
+    {
         exigirLogin();
+        exigirPostSeguro();
 
-        $dados = [
-            'nome' => trim($_POST['nome'] ?? ''),
-        ];
+        $dados = ['nome' => trim($_POST['nome'] ?? '')];
 
         $erro = $this->validar($dados);
 
@@ -42,10 +45,11 @@ class CategoryController {
     }
 
     // Mostra o formulário de edição, já preenchido
-    public function editar() {
+    public function editar()
+    {
         exigirLogin();
 
-        $id = (int)($_GET['id'] ?? 0);
+        $id        = (int) ($_GET['id'] ?? 0);
         $categoria = $this->model->buscarPorId($id);
 
         if (!$categoria) {
@@ -57,14 +61,13 @@ class CategoryController {
     }
 
     // Processa o formulário de edição (Update)
-    public function atualizar() {
+    public function atualizar()
+    {
         exigirLogin();
+        exigirPostSeguro();
 
-        $id = (int)($_POST['id'] ?? 0);
-
-        $dados = [
-            'nome' => trim($_POST['nome'] ?? ''),
-        ];
+        $id    = (int) ($_POST['id'] ?? 0);
+        $dados = ['nome' => trim($_POST['nome'] ?? '')];
 
         $erro = $this->validar($dados);
 
@@ -80,18 +83,31 @@ class CategoryController {
     }
 
     // Remove uma categoria (Delete) - apenas administradores
-    public function deletar() {
+    public function deletar()
+    {
         exigirAdmin();
+        exigirPostSeguro();
 
-        $id = (int)($_GET['id'] ?? 0);
-        $this->model->deletar($id);
+        $id = (int) ($_POST['id'] ?? 0);
+
+        try {
+            $this->model->deletar($id);
+        } catch (PDOException $e) {
+            // 23000 = a categoria tem produtos vinculados (FK)
+            if ($e->getCode() === '23000') {
+                header('Location: ' . BASE_URL . '/?rota=categorias&msg=em_uso');
+                exit;
+            }
+            throw $e;
+        }
 
         header('Location: ' . BASE_URL . '/?rota=categorias&msg=excluido');
         exit;
     }
 
     // Validação básica
-    private function validar(array $dados): ?string {
+    private function validar(array $dados): ?string
+    {
         if ($dados['nome'] === '') {
             return 'O nome da categoria é obrigatório.';
         }

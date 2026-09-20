@@ -1,14 +1,19 @@
 <?php
-class LoginController {
+class LoginController
+{
     // Mostra o formulário de login
-    public function index() {
+    public function index()
+    {
         include __DIR__ . '/../views/login/index.php';
     }
 
     // Processa o formulário quando enviado (POST)
-    public function login() {
+    public function login()
+    {
+        exigirPostSeguro();
+
         $email    = trim($_POST['email'] ?? '');
-        $password = trim($_POST['password'] ?? '');
+        $password = trim($_POST['password'] ?? ''); // mesmo tratamento usado no cadastro
 
         if ($email === '' || $password === '') {
             header('Location: ' . BASE_URL . '/?rota=login&erro=1');
@@ -19,17 +24,19 @@ class LoginController {
 
         if ($user->login_validate()) {
             header('Location: ' . BASE_URL . '/?rota=painel');
-            exit;
         } else {
             header('Location: ' . BASE_URL . '/?rota=login&erro=1');
-            exit;
         }
+        exit;
     }
 
-    // Encerra a sessão do usuário (Sair)
-    public function logout() {
-        if (session_status() === PHP_SESSION_NONE) session_start();
-        session_destroy();
+    // Encerra a sessão do usuário (Sair) - só por POST, para não ser
+    // possível deslogar alguém com um link de outro site.
+    public function logout()
+    {
+        exigirPostSeguro();
+        encerrarSessao();
+
         header('Location: ' . BASE_URL . '/?rota=home');
         exit;
     }

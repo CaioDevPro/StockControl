@@ -1,0 +1,10 @@
+# Bloqueia listagem de diretórios na raiz do projeto
+Options -Indexes
+
+# Impede acesso direto a arquivos que não deveriam ser servidos pelo Apache
+<FilesMatch "\.(sql|md|log|bak)$">
+    Require all denied
+</FilesMatch>
+
+# Bloqueia o acesso à pasta do Git
+RedirectMatch 404 /\.git
