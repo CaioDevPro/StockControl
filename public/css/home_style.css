@@ -35,6 +35,22 @@ header .menu a{
 h3, h4{
     text-align: center;
 }
+.sobre-lista{
+    max-width: 700px;
+    margin: 0 auto;
+    padding-left: 20px;
+    list-style: disc;
+}
+.sobre-lista li{
+    margin-bottom: 8px;
+    text-align: left;
+}
+.sobre-tecnologias{
+    text-align: center;
+    text-indent: 0;
+    color: #555;
+    font-style: italic;
+}
 footer{
     max-width: 500px;
     width: 100%;
