@@ -12,3 +12,21 @@ h1,h2,h3,h4,h5,h6,a,i,p,b,strong,li,form,input,button{
 i{
     font-style: italic;
 }
+body.login-page .pular, body.painel-page > a.pular {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 12px 16px;
+    margin: 0;
+    background: white;
+    color: #17458e;
+    border: 3px solid #2457ad;
+    border-radius: 8px;
+    transform: translateY(-150%);
+}
+body.login-page .pular:focus, body.painel-page > a.pular:focus { transform: none; }
+#conteudo:focus-visible { outline: 2px solid #2457ad; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}

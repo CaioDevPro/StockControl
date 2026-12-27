@@ -1,0 +1,36 @@
+.relatorio .periodo {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr)) auto auto;
+    margin: 0;
+    max-width: none;
+    width: 100%;
+    background: white;
+    border: 1px solid #dfe6f2;
+    border-radius: 14px;
+}
+.periodo a { padding: 13px 6px; color: #2453a7; text-align: center; }
+.periodo input { min-width: 0; }
+.relatorio .dashboard-actions button { min-height: 44px; }
+.intervalo { margin: 20px 0; font-size: .91rem; color: #465978; line-height: 1.5; }
+.resumo { display: grid; gap: 14px; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0 0 22px; }
+.resumo div { border: 1px solid #dfe6f2; background: white; padding: 20px; border-radius: 13px; }
+.resumo dt { font-size: .88rem; color: #465978; }
+.resumo dd { font-weight: 700; font-size: 1.65rem; margin: 8px 0 0; color: #20324b; overflow-wrap: anywhere; }
+.relatorio table { border: 0; }
+@media screen and (max-width: 1130px) {
+    .relatorio .periodo, .resumo { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media screen and (max-width: 540px) {
+    .relatorio .periodo { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 16px; }
+    .resumo div { padding: 12px; }
+    .resumo dt { overflow-wrap: anywhere; }
+}
+@media print {
+    body.painel-page { padding: 0; background: white; }
+    .sidebar, .relatorio .dashboard-actions, .relatorio .periodo { display: none; }
+    body > main.relatorio:not(.sidebar) { margin: 0; padding: 0; }
+    .relatorio .lista-card { container-type: normal; border: none; }
+    .relatorio table { display: table; overflow: visible; white-space: normal; }
+    .relatorio tr, .resumo { break-inside: avoid; }
+    .resumo div { padding: 8px; }
+}

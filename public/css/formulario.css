@@ -1,0 +1,42 @@
+.cadastro-item *, .cadastro-item { box-sizing: border-box; }
+.cadastro-item .dashboard-header { gap: 14px; }
+.voltar { color: #285bb0; font-weight: 600; font-size: .91rem; text-decoration: none; padding-block: 10px; }
+.voltar:hover { text-decoration: underline; }
+.form-cadastro {
+    background: #fff;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 1px solid #dfe6f2;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #1f2d430a;
+    padding: clamp(18px, 2.2vw, 34px);
+    container-type: inline-size;
+}
+.form-cadastro fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form-cadastro fieldset + fieldset { margin-top: 28px; }
+.form-cadastro legend { font-size: 1.12rem; color: #20324b; font-weight: 700; padding: 0; margin-bottom: 18px; }
+.campos { display: grid; gap: 20px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.campos.valores { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.campo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.campo.inteiro { grid-column: 1 / -1; }
+.campo label { color: #33445e; margin: 0; font-size: .91rem; font-weight: 600; }
+.campo small, .campo label span { color: #53647c; font-size: .83rem; font-weight: 400; line-height: 1.4; }
+.campo input, .campo select { min-width: 0; height: 46px; margin: 0; border: 1px solid #8594ab; font-size: 1rem; }
+.campo input::placeholder { color: #60708a; }
+.form-cadastro :focus-visible { outline: 3px solid #285bb0; outline-offset: 2px; }
+.campo [aria-invalid="true"] { border-color: #b42318; }
+.campo .erro { color: #a32328; }
+#aviso-estoque:not(:empty) { padding: 12px 14px; margin-top: 18px; border-radius: 8px; background: #fff4db; color: #794400; font-size: .9rem; }
+.form-acoes { display: flex; justify-content: flex-end; gap: 12px; padding-top: 22px; margin-top: 26px; border-top: 1px solid #e1e8f3; }
+.form-acoes a, .form-acoes button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; margin: 0; padding: 0 20px; font-size: .94rem; font-weight: 600; border-radius: 9px; }
+.form-acoes a { border: 1px solid #cbd8ec; color: #285bb0; text-decoration: none; }
+.form-acoes a:hover { background: #edf3ff; }
+@container (max-width: 620px) {
+    .campos, .campos.valores { grid-template-columns: 1fr; gap: 16px; }
+}
+@container (max-width: 370px) {
+    .form-acoes { flex-direction: column; }
+}
+
+.campo small a { color: #2453a7; text-decoration: underline; }

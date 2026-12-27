@@ -1,55 +1,30 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre - Stock Control</title>
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/base.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/home_style.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/animation.css">
-</head>
-<body>
-    <header>
-        <h1>Stock Control</h1>
-        <div class="menu">
-            <a href="<?= BASE_URL ?>/?rota=home">Início</a>
-            <a href="<?= BASE_URL ?>/?rota=login">Login</a>
-            <a href="<?= BASE_URL ?>/?rota=sobre">Sobre</a>
+<?php
+$pagina = 'Sobre';
+require __DIR__ . '/cabecalho.php';
+?>
+    <main id="conteudo" tabindex="-1" class="sobre">
+        <header>
+            <span class="login-eyebrow">SOBRE O PROJETO</span>
+            <h1>Sobre o StockControl</h1>
+            <p>Caio e Edrey desenvolveram o StockControl em Web II para ajudar pequenos e médios comércios a controlar o estoque. Em Web III, a dupla aprimorou a navegação, a acessibilidade e o uso em celulares.</p>
+        </header>
+        <div class="detalhes">
+            <section class="cartao">
+                <h2>O que o sistema faz</h2>
+                <ul>
+                    <li>Organiza produtos por categoria e fornecedor.</li>
+                    <li>Registra entradas e saídas com data, hora e responsável.</li>
+                    <li>Destaca no painel os itens que atingiram o mínimo de estoque.</li>
+                    <li>Resume as movimentações em relatórios por período.</li>
+                    <li>Diferencia as permissões de usuários e administradores.</li>
+                </ul>
+            </section>
+            <section class="cartao">
+                <h2>Como foi desenvolvido</h2>
+                <p>A interface usa HTML5, CSS3 e JavaScript. O servidor usa PHP orientado a objetos e a arquitetura MVC.</p>
+                <p>O sistema acessa o banco MySQL ou MariaDB por meio de PDO, com consultas preparadas.</p>
+                <a href="<?= BASE_URL ?>/?rota=login">Acessar o sistema →</a>
+            </section>
         </div>
-    </header>
-
-    <div class="container">
-        <br>
-        <h2>Sobre o Stock Control</h2>
-        <br>
-        <p>
-            O <b>Stock Control</b> é um sistema de controle de estoque desenvolvido como
-            projeto acadêmico para a disciplina de Web 2. Ele permite cadastrar, consultar,
-            editar e excluir produtos, categorias e fornecedores, além de registrar entradas
-            e saídas de estoque através de um histórico de movimentações.
-        </p>
-        <br>
-        <h3>Principais funcionalidades</h3>
-        <br>
-        <ul class="sobre-lista">
-            <li>Cadastro e gerenciamento de produtos, categorias e fornecedores</li>
-            <li>Controle de entradas e saídas com histórico completo de movimentações</li>
-            <li>Alertas automáticos de produtos com estoque abaixo do mínimo</li>
-            <li>Painel administrativo com indicadores gerais do sistema</li>
-            <li>Controle de acesso por perfil (administrador e usuário comum)</li>
-        </ul>
-        <br>
-        <h3>Tecnologias utilizadas</h3>
-        <br>
-        <p class="sobre-tecnologias">
-            PHP puro (arquitetura MVC), MySQL/MariaDB com PDO e prepared statements,
-            HTML5 e CSS3.
-        </p>
-    </div>
-
-    <footer>
-        <h4>StockControl - Projeto Web 2</h4>
-        <p>Equipe: Caio e Edrey</p>
-    </footer>
-</body>
-</html>
+    </main>
+<?php require __DIR__ . '/rodape.php'; ?>

@@ -1,0 +1,13 @@
+.lista-categorias .filtros { grid-template-columns: minmax(0,1fr) auto; }
+@container (max-width: 490px) {
+    .lista-categorias .filtros { grid-template-columns: minmax(0,1fr); }
+}
+@container (min-width: 931px) {
+    .lista-categorias td:first-child { width: 100px; }
+    .lista-categorias td:nth-child(2) { width: auto; }
+    .lista-categorias td:last-child { width: 210px; }
+}
+.lista-categorias td strong { min-width: 0; overflow-wrap: anywhere; }
+.cadastro-categoria .dashboard-header, .cadastro-categoria .form-cadastro { max-width: 820px; }
+.cadastro-categoria .voltar { align-self: flex-start; }
+.cadastro-categoria .campo [hidden] { display: none; }

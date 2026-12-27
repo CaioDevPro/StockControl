@@ -28,6 +28,7 @@ $rotas = [
                                    'POST' => ['LoginController',    'login']],
     'logout'                   => ['POST' => ['LoginController',    'logout']],
 
+    'relatorios'               => ['GET'  => ['ReportController',   'index']],
     'painel'                   => ['GET'  => ['PainelController',   'index']],
 
     'usuarios'                 => ['GET'  => ['UserController',     'listar']],

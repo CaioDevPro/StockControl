@@ -1,55 +1,62 @@
 # StockControl
 
-Sistema de Controle de Estoque - Projeto Web 2
+Sistema web de controle de estoque desenvolvido por Caio e Edrey em **Projeto e Implementação de Sistemas para Web II** e evoluído em **Web III**. Ajuda pequenos e médios comércios a organizar produtos, acompanhar entradas e saídas e identificar quando é preciso repor itens.
 
-## Como fazer o primeiro acesso
+## Entrega 1 · Planejamento e Interface Responsiva
 
-1. Mova a pasta "StockControl" para sua pasta "htdocs" do XAMPP;
-2. Ative o Apache e o MySQL;
-3. Acesse `http://localhost/StockControl/public/instalar.php` no navegador.
+A evolução incluiu telas responsivas, componentes compartilhados para listagens e formulários, busca e filtros, validação de campos em JavaScript e mensagens de retorno das operações. A interface tem indicadores de foco e um atalho de teclado para acessar o conteúdo principal.
 
-Isso vai criar o banco de dados, as tabelas e o usuário administrador padrão automaticamente.
+- [Checklist de acessibilidade e testes integrados](ACESSIBILIDADE.md)
+- [Quadro Kanban e tarefas do projeto](https://github.com/users/CaioDevPro/projects/4/views/1). O acesso depende da permissão no GitHub Projects.
+- [Protótipo navegável no Figma](https://www.figma.com/proto/A6bklKQCs51jcSCxkjPB7S/StockControl)
+- Planejamento da evolução e relatório de avaliação heurística. Documentos da Entrega 1.
 
-**Obs.:** o `instalar.php` pode ser executado mais de uma vez sem problema — ele não duplica dados existentes. Ele só aceita requisições vindas da própria máquina (localhost). Mesmo assim, **apague esse arquivo** depois de confirmar que tudo funcionou.
+## Funcionalidades
 
-## Forma alternativa de instalação (via phpMyAdmin)
+| Seção | O que é possível fazer |
+|---|---|
+| Painel | Consultar indicadores, alertas de estoque e movimentações recentes |
+| Produtos, categorias e fornecedores | Cadastrar, pesquisar, editar e gerenciar os registros |
+| Movimentações | Registrar entradas e saídas, prever o saldo e consultar o histórico |
+| Alertas | Identificar itens no mínimo, abaixo do mínimo ou esgotados entre os produtos com estoque mínimo configurado |
+| Relatórios | Filtrar por período, consultar entradas e saídas por produto e imprimir ou salvar em PDF pelo navegador |
+| Usuários | Administrar perfis e contas com as permissões do sistema |
 
-Se preferir não usar o instalador automático, você pode montar o banco manualmente:
+## Instalação local com XAMPP
 
-1. Abra o phpMyAdmin (`http://localhost/phpmyadmin`);
-2. Clique em "SQL" no menu superior (sem selecionar nenhum banco antes);
-3. Abra o arquivo `database.sql` (na raiz do projeto), copie todo o conteúdo e cole no campo SQL;
-4. Clique em "Executar".
+O projeto usa PHP orientado a objetos com arquitetura MVC, PDO, MySQL ou MariaDB, HTML, CSS e JavaScript. A aplicação foi testada com PHP 8.2 no XAMPP.
 
-Esse script cria a mesma estrutura que o instalador automático: as 5 tabelas (`categorias`, `fornecedores`, `produtos`, `usuarios`, `movimentacoes`) e o usuário administrador padrão, com o mesmo algoritmo de hash de senha (bcrypt).
+1. Coloque a pasta `StockControl` dentro de `htdocs` do XAMPP.
+2. Inicie o Apache e o MySQL no painel do XAMPP.
+3. Abra o [instalador local](http://localhost/StockControl/public/instalar.php). Ele cria o banco `stockcontrol`, as tabelas e a conta de demonstração. Se a conexão local usa configurações diferentes das padrão do XAMPP, confira os parâmetros do instalador e de [Database.php](src/config/Database.php).
+4. Abra o [StockControl](http://localhost/StockControl/public/) e clique em **Entrar**.
 
-## Como acessar o sistema
+O instalador foi previsto para uso local. Após concluir a instalação, retire `public/instalar.php` da cópia em execução se o ambiente for disponibilizado para outras pessoas.
 
-Depois de instalar o banco de dados (por qualquer uma das duas formas acima), acesse:
+### Instalação alternativa pelo phpMyAdmin
 
-```
-http://localhost/StockControl/public/
-```
+Abra o [phpMyAdmin local](http://localhost/phpmyadmin/), selecione a aba **SQL** e execute o conteúdo de [database.sql](database.sql). Em seguida, abra a aplicação pelo endereço indicado acima.
 
-Você será direcionado à página inicial. Clique em "Login" e entre com as credenciais de administrador (veja abaixo) para acessar o Painel e as demais funcionalidades do sistema.
+### Conta de demonstração
 
-## Acesso como administrador
+| Campo | Valor |
+|---|---|
+| E-mail | `admin@administrativo.com` |
+| Senha | `Adm1n%26` |
 
-- **E-mail:** admin@administrativo.com
-- **Senha:** Adm1n%26
+Use essa conta para avaliação local. Para experimentar o perfil comum, abra **Criar conta** na página inicial.
 
-> Essas credenciais existem apenas para a avaliação do trabalho em ambiente local.
-> Em um sistema real elas não ficariam versionadas no repositório: o correto é gerar
-> a senha do primeiro administrador durante a instalação e trocá-la no primeiro acesso.
+## Estrutura do projeto
 
-## Observações sobre segurança implementadas
+| Caminho | Conteúdo |
+|---|---|
+| `public/` | Entrada da aplicação e arquivos de CSS e JavaScript |
+| `src/controllers/` | Fluxos da aplicação e validações no servidor |
+| `src/models/` | Consultas ao banco e operações de estoque |
+| `src/views/` | Páginas e componentes reutilizáveis |
+| `src/config/` | Conexão com o banco, sessão e permissões |
 
-- Todas as operações que alteram dados (criar, editar, excluir, login, logout) acontecem por **POST** e exigem um **token CSRF**.
-- O ID da sessão é regenerado no login (proteção contra *session fixation*) e a sessão é limpa por completo no logout.
-- O perfil do usuário (`admin` / `user`) é relido do banco a cada requisição, então rebaixar ou excluir uma conta tem efeito imediato.
-- Senhas são armazenadas com `password_hash()` (bcrypt) e verificadas com `password_verify()`.
-- Todas as consultas usam *prepared statements* do PDO.
-- A quantidade em estoque só muda por movimentação registrada, nunca pela edição do produto.
+As operações que alteram dados usam requisições POST com validação de token CSRF. A sessão é renovada no login e encerrada no logout. As senhas são armazenadas como hashes, e as consultas com valores recebidos do usuário usam parâmetros do PDO. Após o cadastro de um produto, o saldo é atualizado por movimentações. O servidor valida o saldo antes de concluir uma saída.
 
 ## Equipe
 

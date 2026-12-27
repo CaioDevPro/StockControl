@@ -1,0 +1,42 @@
+.gestao .lista-card table tr td:nth-child(n), .gestao .lista-card table tr th:nth-child(n) {
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    width: auto;
+}
+.gestao .lista-card table tr td.acoes, .gestao:not(.movimentacoes) .lista-card table tr th:last-child { text-align: right; }
+.gestao .lista-card table tr td.acoes { white-space: nowrap; }
+.gestao .lista-card td:nth-child(2) { font-weight: 600; }
+.gestao .tipo, .propria {
+    display: inline-block;
+    border-radius: 20px;
+    background: #edf3ff;
+    color: #234e9e;
+    font-weight: 600;
+    font-size: .82rem;
+    padding: 6px 11px;
+}
+.gestao .badge-entrada { background: #e6f6ed; color: #17603b; }
+.gestao .badge-saida { background: #ffebeb; color: #a32328; }
+.gestao .acao-perfil { background: #edf3ff; color: #2453a7; }
+.gestao .acao-perfil:hover { background: #dbe8ff; }
+.gestao-form .campo [hidden] { display: none; }
+#saldo:not(:empty) { margin-top: 20px; background: #edf3ff; color: #234e9e; padding: 16px; border-radius: 9px; }
+@container (min-width: 691px) {
+    .sem-filtro .filtros { grid-template-columns: minmax(0,1fr) auto; }
+}
+@container (min-width: 931px) {
+    .gestao .lista-card table tr td:first-child { white-space: nowrap; }
+    .fornecedores .lista-card table tr td:nth-child(3) { white-space: nowrap; }
+    .gestao .lista-card table tr td.acoes { width: 1%; }
+}
+@container (max-width: 930px) {
+    .gestao .lista-card table tr td[data-label] { text-align: right; }
+    .gestao td[data-label]::before { flex-shrink: 0; font-weight: 400; }
+    .gestao .acoes-lista button { white-space: normal; padding-inline: 6px; }
+}
+@container (max-width: 370px) {
+    .gestao .lista-card table tr td[data-label] { flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; }
+    .gestao .acoes-lista { flex-direction: column; align-items: stretch; }
+    .gestao .acoes-lista a { flex: auto; }
+}

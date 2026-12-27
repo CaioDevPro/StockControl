@@ -1,77 +1,276 @@
-header{
-    padding: 40px 0 80px 0;
+
+/* ===== TELA DE LOGIN ===== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f4f6fa;
+    color: #1f2937;
 }
-h1,h2{
-    color: black;
-    text-align: center;
+
+/* Cabeçalho */
+
+.login-header {
+    width: 100%;
+    height: 76px;
+    padding: 0 4.5%;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
 }
-h1{
-    font-size: 60px;
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #3465c7;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.brand-name {
+    color: #1f2937;
+    font-size: 21px;
     font-weight: 700;
 }
-h2{
-    font-size: 30px;
-    font-weight: 600;
-}
-.login{
-    width: 550px;
-    height: 370px;
-    display: flex;
-    flex-direction: column;
-    justify-self: center;
-    border: 5px solid #808080;
-    border-radius: 50px;
-}
-.login-form{
+
+/* Conteúdo principal */
+
+.login-main {
+    width: 100%;
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
 }
-#email-input, #password-input, #send-button{
-    margin-top: 50px;
+
+.login-intro {
+    margin-bottom: 45px;
+    text-align: center;
 }
-.div-email, .div-password{
-    border-bottom: 3px solid #808080;
-    display: flex;
-    align-items: center;
+
+.login-eyebrow {
+    display: block;
+    margin-bottom: 17px;
+    color: #285bb0;
+    font-size: 13px;
+    font-weight: 700;
 }
-.div-email svg, .div-password svg{
-    margin-top: 50px;
-    margin-right: 15px;
+
+.login-intro h1 {
+    margin-bottom: 10px;
+    color: #1f2937;
+    font-size: 34px;
+    font-weight: 700;
 }
-#email-input, #password-input{
-    font-size: 25px;
-    font-weight: 600;
-    text-indent: 10px;
-    width: 400px;
-    height: 35px;
-    border: none;
-    outline: none;
-    background: none;
+
+.login-intro p {
+    color: #53647c;
+    font-size: 16px;
 }
-#send-button{
-    width: 240px;
-    height: 50px;
+
+/* Cartão de login */
+
+.login-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 38px 48px 22px;
+    background: #ffffff;
+    border: 1px solid #e8ebf0;
+    border-radius: 13px;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.02);
+}
+
+.login-card h2 {
+    margin-bottom: 34px;
+    color: #1f2937;
     font-size: 20px;
     font-weight: 700;
-    background: none;
-    border: 4px solid #808080;
-    border-radius: 40px;
-    color: #808080;
+    text-align: left;
 }
-input::placeholder{
-    color: #a6a6a6;
+
+/* Campos */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
 }
-.login p, .login a{
-    margin-top: 50px;
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 53px;
+    padding: 0 17px;
+    border: 1px solid #74849a;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #53647c;
+}
+
+.form-group input:focus {
+    border-color: #285bb0;
+    box-shadow: 0 0 0 3px rgba(57, 112, 207, 0.12);
+}
+
+/* Botão */
+
+#send-button {
+    width: 100%;
+    height: 49px;
+    margin-top: 1px;
+    border: none;
+    border-radius: 8px;
+    background: #376bd0;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Cadastro e mensagens */
+
+.login-register {
+    margin-top: 24px;
+    color: #53647c;
+    font-size: 14px;
     text-align: center;
-    font-size: 16px;
-    font-weight: 500;
+}
+
+.login-register a {
+    color: #376bd0;
+    font-weight: 600;
     text-decoration: none;
 }
-.login p{
-    color: #808080;
+
+.login-message {
+    margin: -15px 0 20px;
+    font-size: 14px;
 }
-.login a{
-    color: #1a1a1a;
+
+.login-error {
+    color: #ac2020;
 }
+
+.login-success {
+    color: #15803d;
+}
+
+/* Rodapé */
+
+.login-footer {
+    padding: 20px;
+    color: #53647c;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    .login-header {
+        height: 66px;
+        padding: 0 20px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .login-main {
+        padding: 45px 18px;
+    }
+
+    .login-intro {
+        margin-bottom: 32px;
+    }
+
+    .login-intro h1 {
+        font-size: 27px;
+    }
+
+    .login-intro p {
+        font-size: 14px;
+    }
+
+    .login-card {
+        padding: 30px 23px 22px;
+    }
+}
+
+/* Cadastro público */
+.login-page, .login-page * { box-sizing: border-box; }
+.login-page { font-family: "Inter", sans-serif; }
+.cadastro .login-main { padding-block: 28px; }
+.cadastro .login-intro, .cadastro .login-card h2 { margin-bottom: 20px; }
+.cadastro .login-eyebrow { margin-bottom: 8px; color: #305fb8; }
+.cadastro .login-card { padding-top: 24px; }
+.cadastro .login-form { gap: 16px; }
+.cadastro .form-group { gap: 6px; }
+.cadastro .form-group input { height: 46px; border-color: #74849a; }
+.cadastro .login-intro p, .cadastro .login-register,
+.cadastro .login-footer, .cadastro input::placeholder { color: #58677d; }
+.cadastro .login-error { color: #b42318; }
+.cadastro .login-message { margin-top: 0; overflow-wrap: anywhere; }
+.cadastro small:empty { display: none; }
+.login-page :focus-visible { outline: 3px solid #2559b4; outline-offset: 2px; }
+.cadastro #send-button:hover { background: #254e9d; }
+.senha-campo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+}
+.cadastro .senha-campo input {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding-right: 50px;
+}
+.senha-campo input::-ms-reveal { display: none; }
+.senha-campo button {
+    grid-area: 1 / 1;
+    justify-self: end;
+    z-index: 1;
+    margin-right: 2px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #465976;
+    cursor: pointer;
+}
+.senha-campo button:focus-visible { outline-offset: -4px; }
+.senha-campo svg { display: block; margin: auto; }
+.senha-campo [aria-pressed="false"] .risco { display: none; }

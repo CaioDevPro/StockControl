@@ -10,7 +10,7 @@ input:hover::placeholder{
     transition: all 0.2s ease;
 }
 #send-button:hover{
-    background-color: #808080;
+    background-color: #234e9e;
     color: white;
     border-color: #505050;
 }

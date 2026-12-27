@@ -13,11 +13,15 @@ class UserController
         exigirPostSeguro();
 
         $nome     = trim($_POST['nome'] ?? '');
-        $cpf      = trim($_POST['cpf'] ?? '');
+        $cpf      = str_replace(['.', '-'], '', trim($_POST['cpf'] ?? ''));
         $email    = trim($_POST['email'] ?? '');
         $password = trim($_POST['password'] ?? '');
 
         $erro = $this->validar($nome, $cpf, $email, $password);
+
+        if (!$erro && $_POST['password'] !== ($_POST['confirmacao'] ?? null)) {
+            $erro = 'As senhas não coincidem. Repita a senha informada.';
+        }
 
         if ($erro) {
             header('Location: ' . BASE_URL . '/?rota=usuarios/novo&erro=' . urlencode($erro));
@@ -47,7 +51,7 @@ class UserController
             return 'O nome é obrigatório.';
         }
         if ($cpf === '' || strlen($cpf) !== 11 || !ctype_digit($cpf)) {
-            return 'O CPF deve conter exatamente 11 números (sem pontos ou traços).';
+            return 'O CPF deve conter exatamente 11 números.';
         }
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return 'Informe um e-mail válido.';

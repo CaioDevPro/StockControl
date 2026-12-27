@@ -1,34 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StockControl</title>
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/base.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/home_style.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/animation.css">
-</head>
-<body>
-    <header>
-        <h1>Stock Control</h1>
-        <div class="menu">
-        <a href="<?= BASE_URL ?>/?rota=home">Início</a>
-        <a href="<?= BASE_URL ?>/?rota=login">Login</a>
-        <a href="<?= BASE_URL ?>/?rota=sobre">Sobre</a>
-        </div> 
-        </div>
-    </header>
-    <div class="container">
-        <br>
-        <h2>Introdução ao Stock Control!</h2>
-        <br>
-        <p>O <b>Stock Control</b> é um sistema desenvolvido para facilitar o controle e o gerenciamento de estoques. Por meio dele, é possível cadastrar, consultar, editar e excluir produtos, mantendo as informações organizadas e facilitando o acompanhamento dos itens disponíveis. O sistema foi desenvolvido com o objetivo de proporcionar uma solução simples, prática e eficiente para o gerenciamento de produtos.</p>
-        <br>
-        <h3>Estrutura MVC funcionando!</h3>
-    </div>
-    <footer>
-        <h4>StockControl - Projeto Web 2</h4>
-        <p>Equipe: Caio e Edrey</p>
-    </footer>
-</body>
-</html>
+<?php
+$pagina = 'Início';
+require __DIR__ . '/cabecalho.php';
+?>
+    <main id="conteudo" tabindex="-1" class="inicio">
+        <section>
+            <span class="login-eyebrow">GESTÃO DE ESTOQUE</span>
+            <h1>Saiba quando repor seus produtos.</h1>
+            <p>Registre entradas e saídas, acompanhe o saldo de cada item e veja quais produtos atingiram o estoque mínimo.</p>
+            <div class="atalhos">
+                <a class="botao" href="<?= BASE_URL ?>/?rota=login">Acessar o sistema</a>
+                <a class="botao secundario" href="<?= BASE_URL ?>/?rota=usuarios/novo">Criar conta</a>
+            </div>
+        </section>
+        <section class="cartao exemplo" aria-labelledby="titulo-exemplo">
+            <div class="linha">
+                <h2 id="titulo-exemplo">Resumo do estoque</h2>
+                <span class="etiqueta">Exemplo</span>
+            </div>
+            <ul>
+                <?php foreach (['Mouse sem fio' => [25, 10], 'Teclado USB' => [8, 8], 'Cabo HDMI' => [2, 5]] as $nome => [$qtd, $min]): ?>
+                    <li>
+                        <div>
+                            <strong><?= $nome ?></strong>
+                            <small><?= $qtd ?> un. em estoque · Mínimo: <?= $min ?></small>
+                        </div>
+                        <span class="etiqueta <?= $qtd > $min ? 'normal' : 'aviso' ?>">
+                            <?= $qtd > $min ? 'Normal' : ($qtd === $min ? 'No mínimo' : 'Abaixo do mínimo') ?>
+                        </span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+    </main>
+<?php require __DIR__ . '/rodape.php'; ?>
